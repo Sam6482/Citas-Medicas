@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="com.example.citasmedicas.HelloController"
+           stylesheets="@Styles.css"
+>
+
+    <ImageView fitHeight="600" fitWidth="800" preserveRatio="false">
+        <image>
+            <Image url="@image/login.jpeg" />
+        </image>
+    </ImageView>
+
+    <VBox alignment="CENTER" maxHeight="500" maxWidth="280" spacing="10" styleClass="login-card">
+
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <ImageView fitHeight="40" fitWidth="40">
+                <image>
+                    <Image url="@image/logo.jpeg" /> </image>
+            </ImageView>
+            <Label styleClass="titulo-label" text="¡Agenda tu cita!" />
+        </HBox>
+
+        <VBox alignment="CENTER_LEFT" spacing="2">
+            <Label style="-fx-font-weight: bold; -fx-text-fill: #005792;" text="Usuario" />
+
+            <TextField fx:id="usuarioField" promptText="Ej. SamRobles1234" styleClass="campo-texto" />
+
+            <Label fx:id="errorUsuarioLbl" styleClass="mensaje-error-label" text="Ingresa tu usuario" visible="false" managed="false"/>
+        </VBox>
+
+        <VBox alignment="CENTER_LEFT" spacing="2">
+            <Label style="-fx-font-weight: bold; -fx-text-fill: #005792;" text="Contraseña" />
+            <PasswordField fx:id="passwordField" promptText="••••••" styleClass="campo-texto" />
+            <Label fx:id="errorPasswordLbl" styleClass="mensaje-error-label" text="Ingresa tu contraseña" visible="false" managed="false"/>
+
+        </VBox>
+        <Hyperlink style="-fx-font-size: 10px;" text="Olvide mi contraseña" onAction="#onOlvideContrasenaClick" />
+
+        <Label fx:id="errorGeneralLbl" styleClass="error-general" text="Campos faltantes *" visible="false" />
+
+        <Button maxWidth="Infinity" onAction="#onLoginButtonClick" styleClass="boton-ingresar" text="Ingresar" />
+
+        <HBox alignment="CENTER">
+            <Label style="-fx-font-size: 11px;" text="¿No tienes cuenta?" />
+            <Hyperlink style="-fx-font-size: 11px; -fx-font-weight: bold;" text="Registrarse" onAction="#onIrARegistroClick" />
+        </HBox>
+
+    </VBox>
+
+</StackPane>

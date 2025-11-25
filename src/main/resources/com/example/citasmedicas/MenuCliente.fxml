@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?> <!-- IMPORTANTE: Agregar este import -->
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane fx:id="mainBorderPane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.citasmedicas.ClientMenuController"
+            stylesheets="@Styles.css"
+            prefHeight="700.0" prefWidth="1000.0">
+
+    <left>
+        <VBox prefWidth="220.0" styleClass="sidebar">
+
+            <!-- Botones de navegación existentes -->
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="sidebar-btn" onMouseClicked="#onMenuClick">
+                <ImageView fitHeight="30" fitWidth="30" preserveRatio="true">
+                    <image>
+                        <Image url="@image/logo.jpeg"/>
+                    </image>
+                </ImageView>
+                <Label text="Menú" styleClass="sidebar-label"/>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="sidebar-btn-active" onMouseClicked="#onMenuClick">
+                <ImageView fitHeight="25" fitWidth="25" preserveRatio="true">
+                    <image>
+                        <Image url="@image/calendario.jpeg"/>
+                    </image>
+                </ImageView>
+                <Label text="Agendar cita" styleClass="sidebar-label-active"/>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="sidebar-btn" onMouseClicked="#onMisCitasClick">
+                <ImageView fitHeight="25" fitWidth="25" preserveRatio="true">
+                    <image>
+                        <Image url="@image/check.jpeg"/> </image>
+                </ImageView>
+                <Label text="Mis citas" styleClass="sidebar-label"/>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="sidebar-btn" onMouseClicked="#onPerfilClick">
+                <ImageView fitHeight="25" fitWidth="25" preserveRatio="true">
+                    <image>
+                        <Image url="@image/Usuario.jpeg"/> </image>
+                </ImageView>
+                <Label text="Perfil" styleClass="sidebar-label"/>
+            </HBox>
+
+            <!-- ESPACIADOR PARA EMPUJAR EL SIGUIENTE ELEMENTO AL FINAL -->
+            <Region VBox.vgrow="ALWAYS" />
+
+            <!-- BOTÓN CERRAR SESIÓN (NUEVO) -->
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="sidebar-btn" onMouseClicked="#cerrarSesion" style="-fx-cursor: hand; -fx-padding: 15;">
+                <Label text="Cerrar Sesión" styleClass="sidebar-label" style="-fx-text-fill: #d32f2f;"/> <!-- Color rojo para indicar salida -->
+            </HBox>
+
+            <!-- Margen inferior opcional -->
+            <Region prefHeight="20"/>
+
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="20" style="-fx-background-color: #fdfdfd; -fx-padding: 30;">
+
+            <HBox alignment="CENTER_RIGHT">
+                <Label fx:id="lblBienvenida" text="¡Bienvenido, Samuel!" styleClass="titulo-bienvenida"/>
+            </HBox>
+
+            <VBox spacing="5">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Cita disponible:" style="-fx-font-weight: bold;"/>
+                    <Circle radius="8" fill="#8cc63f"/> </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Cita ocupada:" style="-fx-font-weight: bold;"/>
+                    <Circle radius="8" fill="red"/> </HBox>
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="Diciembre 2025" styleClass="titulo-calendario"/>
+
+                <Button text="&lt;" styleClass="btn-flecha"/>
+                <Button text="&gt;" styleClass="btn-flecha"/>
+
+                <HBox HBox.hgrow="ALWAYS"/>
+
+                <Button text="+ Agendar" styleClass="boton-ingresar" prefWidth="120" onAction="#onAgendarClick"/>
+            </HBox>
+
+            <GridPane fx:id="calendarGrid" styleClass="calendario-grid" hgap="1" vgap="1">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="14.2" hgrow="SOMETIMES"/>
+                    <ColumnConstraints percentWidth="14.2" hgrow="SOMETIMES"/>
+                    <ColumnConstraints percentWidth="14.2" hgrow="SOMETIMES"/>
+                    <ColumnConstraints percentWidth="14.2" hgrow="SOMETIMES"/>
+                    <ColumnConstraints percentWidth="14.2" hgrow="SOMETIMES"/>
+                    <ColumnConstraints percentWidth="14.2" hgrow="SOMETIMES"/>
+                    <ColumnConstraints percentWidth="14.2" hgrow="SOMETIMES"/>
+                </columnConstraints>
+
+                <rowConstraints>
+                    <RowConstraints minHeight="40" prefHeight="40" vgrow="NEVER"/>
+                    <RowConstraints minHeight="60" prefHeight="80" vgrow="ALWAYS"/>
+                    <RowConstraints minHeight="60" prefHeight="80" vgrow="ALWAYS"/>
+                    <RowConstraints minHeight="60" prefHeight="80" vgrow="ALWAYS"/>
+                    <RowConstraints minHeight="60" prefHeight="80" vgrow="ALWAYS"/>
+                    <RowConstraints minHeight="60" prefHeight="80" vgrow="ALWAYS"/>
+                </rowConstraints>
+
+                <Label text="Lunes" GridPane.columnIndex="0" styleClass="dia-header"/>
+                <Label text="Martes" GridPane.columnIndex="1" styleClass="dia-header"/>
+                <Label text="Miércoles" GridPane.columnIndex="2" styleClass="dia-header"/>
+                <Label text="Jueves" GridPane.columnIndex="3" styleClass="dia-header"/>
+                <Label text="Viernes" GridPane.columnIndex="4" styleClass="dia-header-red"/>
+                <Label text="Sábado" GridPane.columnIndex="5" styleClass="dia-header-red"/>
+                <Label text="Domingo" GridPane.columnIndex="6" styleClass="dia-header"/>
+
+            </GridPane>
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox fx:id="boxMensajeExito" alignment="CENTER" style="-fx-background-color: #005792; -fx-padding: 10;" visible="false">
+            <Label text="¡Cita agendada correctamente!" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+            <HBox HBox.hgrow="ALWAYS"/>
+            <Hyperlink text="Ir a Mis citas >" style="-fx-text-fill: white; -fx-underline: true; -fx-font-weight: bold;" onAction="#onMisCitasClick"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

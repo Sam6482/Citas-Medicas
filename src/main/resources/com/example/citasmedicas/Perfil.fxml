@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.citasmedicas.PerfilController"
+            stylesheets="@Styles.css"
+            prefHeight="700.0" prefWidth="780.0" style="-fx-background-color: #fdfdfd;">
+
+    <VBox spacing="25" AnchorPane.topAnchor="40.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0">
+
+        <!-- Encabezado -->
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <!-- Foto de perfil genérica -->
+            <ImageView fitHeight="60" fitWidth="60" preserveRatio="true">
+                <image><Image url="@image/Usuario.jpeg"/></image>
+            </ImageView>
+            <VBox>
+                <Label text="Datos del perfil" styleClass="titulo-calendario" style="-fx-font-size: 22px;"/>
+                <Label text="Gestiona tu información personal" style="-fx-text-fill: #777;"/>
+            </VBox>
+        </HBox>
+
+        <VBox spacing="15" style="-fx-padding: 20 0 0 0;">
+
+            <!-- Nombre -->
+            <VBox spacing="5">
+                <Label text="Nombre" style="-fx-font-weight: bold; -fx-text-fill: #005792;"/>
+                <TextField fx:id="txtNombre" editable="false" styleClass="campo-texto" style="-fx-background-color: #f0f4f8;"/>
+            </VBox>
+
+            <!-- Correo -->
+            <VBox spacing="5">
+                <Label text="Correo" style="-fx-font-weight: bold; -fx-text-fill: #005792;"/>
+                <TextField fx:id="txtCorreo" editable="false" styleClass="campo-texto" style="-fx-background-color: #f0f4f8;"/>
+            </VBox>
+
+            <!-- Teléfono -->
+            <VBox spacing="5">
+                <Label text="Teléfono" style="-fx-font-weight: bold; -fx-text-fill: #005792;"/>
+                <TextField fx:id="txtTelefono" editable="false" text="555-1234" styleClass="campo-texto" style="-fx-background-color: #f0f4f8;"/>
+            </VBox>
+
+            <!-- Contraseña -->
+            <VBox spacing="5">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Contraseña" style="-fx-font-weight: bold; -fx-text-fill: #005792;"/>
+                    <HBox HBox.hgrow="ALWAYS"/>
+                    <Hyperlink text="Cambiar" style="-fx-font-weight: bold; -fx-text-fill: #005792;" onAction="#abrirCambiarContrasena"/>
+                </HBox>
+                <PasswordField text="**********" editable="false" styleClass="campo-texto" style="-fx-background-color: #f0f4f8;"/>
+            </VBox>
+
+        </VBox>
+
+        <Button text="Guardar cambios" styleClass="boton-ingresar" prefWidth="150" style="-fx-background-color: #2e7d32;" visible="false"/> <!-- Oculto por ahora -->
+
+    </VBox>
+
+</AnchorPane>

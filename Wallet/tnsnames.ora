@@ -1,0 +1,12 @@
+sistemadecitasmedicas_high = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.us-phoenix-1.oraclecloud.com))(connect_data=(service_name=g8242b8cda52bec_sistemadecitasmedicas_high.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+sistemadecitasmedicas_low = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.us-phoenix-1.oraclecloud.com))(connect_data=(service_name=g8242b8cda52bec_sistemadecitasmedicas_low.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+sistemadecitasmedicas_medium = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.us-phoenix-1.oraclecloud.com))(connect_data=(service_name=g8242b8cda52bec_sistemadecitasmedicas_medium.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+sistemadecitasmedicas_tp = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.us-phoenix-1.oraclecloud.com))(connect_data=(service_name=g8242b8cda52bec_sistemadecitasmedicas_tp.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+sistemadecitasmedicas_tpurgent = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.us-phoenix-1.oraclecloud.com))(connect_data=(service_name=g8242b8cda52bec_sistemadecitasmedicas_tpurgent.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+
+
